@@ -47,8 +47,8 @@ def info(titles):
             if v:
                 m = v.get("extmetadata", {})
                 out[p["title"]] = dict(url=v["url"], page=v["descriptionurl"], dur=v.get("duration") or 0, w=v.get("width"), h=v.get("height"),
-                                       lic=text(m.get("LicenseShortName", {}).get("value")), by=text(m.get("Artist", {}).get("value")),
-                                       desc=text(m.get("ImageDescription", {}).get("value"))[:160])
+                                       lic=text(m.get("LicenseShortName", {}).get("value")), by=" ".join(text(m.get("Artist", {}).get("value")).split()),
+                                       desc=" ".join(text(m.get("ImageDescription", {}).get("value")).split())[:160])
     return out
 
 
@@ -59,7 +59,7 @@ def catalog():
     titles = set()
     for s in SEARCHES:
         d = api(list="search", srnamespace=6, srsearch=s, srlimit=100)
-        titles |= {x["title"] for x in d["query"]["search"] if re.search(r"chelsea|stamford|cfc", x["title"], re.I)
+        titles |= {x["title"] for x in d["query"]["search"] if re.search(r"chelsea|stamford", x["title"], re.I)
                    and not re.search(r"hospital|clinton|manning|marsden|manhattan|new york|nyc", x["title"], re.I)}
         time.sleep(2)
     rows = [(t, i) for t, i in info(sorted(titles)).items() if ok(i["lic"])]
