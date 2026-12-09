@@ -1,0 +1,4 @@
+# name | source | start | seconds   (source = Commons "File:..." title). Push to trigger the fetch.
+# A line containing only the word catalog forces a catalog refresh.
+catalog
+porto2021-celebration | File:2021-05-29 - Man City v Chelsea - Chelsea celebrating and Victory ceremony.webm | 20 | 12

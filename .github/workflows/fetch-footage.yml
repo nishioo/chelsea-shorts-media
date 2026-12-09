@@ -1,0 +1,25 @@
+# Fetches CC-licensed video clips for the long-form videos. The Claude cloud sessions can't reach
+# upload.wikimedia.org, GitHub's runners can. Push footage/requests.txt -> clips land in footage/clips/.
+name: fetch-footage
+on:
+  push:
+    paths: ["footage/requests.txt", "footage/fetch.py", ".github/workflows/fetch-footage.yml"]
+  schedule:
+    - cron: "17 4 * * 1"  # weekly catalog refresh
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: footage
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 footage/fetch.py
+      - run: |
+          git config user.name "footage-bot"
+          git config user.email "footage-bot@users.noreply.github.com"
+          git add footage
+          git diff --cached --quiet || (git commit -m "footage: fetch clips" && git pull --rebase -q && git push)
