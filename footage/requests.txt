@@ -2,3 +2,10 @@
 # A line containing only the word catalog forces a catalog refresh.
 catalog
 porto2021-celebration | File:2021-05-29 - Man City v Chelsea - Chelsea celebrating and Victory ceremony.webm | 20 | 12
+moscow-night | File:A view of Red Square at night MVI 6852.ogv | 0 | 12
+munich2012-a | File:Chelsea win the Champions League.ogv | 5 | 14
+munich2012-b | File:Chelsea win the Champions League.ogv | 70 | 14
+munich2012-c | File:Chelsea win the Champions League.ogv | 140 | 14
+munich2012-d | File:Chelsea win the Champions League.ogv | 210 | 14
+messi-miss | File:FC Barcelona - Chelsea FC - Messi misses a penalty.ogv | 0 | 11
+spurs-chant | File:Chelsea fans chanting at Tottenham stadium.webm | 20 | 14
