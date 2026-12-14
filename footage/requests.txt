@@ -8,3 +8,5 @@ munich2012-c | File:Chelsea win the Champions League.ogv | 140 | 14
 munich2012-d | File:Chelsea win the Champions League.ogv | 210 | 14
 messi-miss | File:FC Barcelona - Chelsea FC - Messi misses a penalty.ogv | 0 | 11
 spurs-chant | File:Chelsea fans chanting at Tottenham stadium.webm | 20 | 14
+porto-fans-city | File:2021-05-29 - Man City v Chelsea - Chelsea fans in Porto.webm | 30 | 12
+porto-start-city | File:2021-05-29 - Man City v Chelsea - Start of the final.webm | 40 | 12
