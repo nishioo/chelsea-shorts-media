@@ -1,12 +1,12 @@
 """Run by .github/workflows/fetch-footage.yml on GitHub's runners.
 
 1. footage/catalog.tsv: Chelsea-related videos on Wikimedia Commons with an allowed licence (refreshed weekly).
-2. footage/requests.txt lines `name | source | start | seconds` -> footage/clips/<name>.mp4 (720p, no audio)
+2. footage/requests.txt lines `name | source | start | seconds` -> footage/clips/<name>.mp4 (1080p, no audio)
    + footage/clips/<name>.txt (credit line for the description).
    source = a Commons "File:....webm" title (Commons also mirrors many CC BY YouTube videos).
 Errors go to footage/errors.txt; nothing is fetched whose licence is not CC BY / CC BY-SA / CC0 / public domain.
 """
-import html, json, re, subprocess, time, urllib.parse, urllib.request
+import hashlib, html, json, re, shutil, subprocess, tempfile, time, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -68,10 +68,25 @@ def catalog():
     f.write_text("\n".join(lines) + "\n")
 
 
-def clip(src_url, start, secs, out, extra=()):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *extra, "-ss", str(start), "-t", str(secs), "-i", src_url,
-                    "-vf", "scale=-2:720", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart", str(out)],
+def download(url, out):
+    """Whole source file, once per run: seeking over HTTP gave 429s and empty clips."""
+    for i in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url.split("?")[0], headers={"User-Agent": UA}), timeout=300) as r, open(out, "wb") as f:
+                shutil.copyfileobj(r, f)
+            return
+        except Exception as e:
+            err = e
+            time.sleep(20 * (i + 1))
+    raise RuntimeError(f"download failed: {err}")
+
+
+def clip(src, start, secs, out):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(start), "-t", str(secs), "-i", str(src),
+                    "-vf", "scale=-2:1080", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart", str(out)],
                    check=True, timeout=900)
+    if out.stat().st_size < 20000:
+        raise ValueError("empty clip (start is past the end of the video?)")
 
 
 def main():
@@ -87,6 +102,7 @@ def main():
         if len(parts) == 4 and not ln.startswith("#") and not (ROOT / "clips" / f"{parts[0]}.mp4").exists():
             reqs.append(parts)
     commons = info([r[1] for r in reqs if r[1].startswith("File:")]) if any(r[1].startswith("File:") for r in reqs) else {}
+    tmp = Path(tempfile.mkdtemp())
     for name, src, start, secs in reqs:
         out = ROOT / "clips" / f"{name}.mp4"
         try:
@@ -96,7 +112,10 @@ def main():
                     raise ValueError("not found on Commons")
                 if not ok(i["lic"]):
                     raise ValueError(f"licence not allowed: {i['lic']}")
-                clip(i["url"], start, secs, out, ["-user_agent", UA])
+                full = tmp / hashlib.md5(i["url"].encode()).hexdigest()
+                if not full.exists():
+                    download(i["url"], full)
+                clip(full, start, secs, out)
                 credit = f'"{src[5:].rsplit(".", 1)[0]}" by {i["by"] or "unknown"}, {i["lic"]}, via Wikimedia Commons ({i["page"]}) - clip, edited'
             else:
                 raise ValueError("only Wikimedia Commons File: titles are supported")

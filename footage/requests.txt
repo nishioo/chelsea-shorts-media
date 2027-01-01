@@ -10,3 +10,14 @@ messi-miss | File:FC Barcelona - Chelsea FC - Messi misses a penalty.ogv | 0 | 1
 spurs-chant | File:Chelsea fans chanting at Tottenham stadium.webm | 20 | 14
 porto-fans-city | File:2021-05-29 - Man City v Chelsea - Chelsea fans in Porto.webm | 30 | 12
 porto-start-city | File:2021-05-29 - Man City v Chelsea - Start of the final.webm | 40 | 12
+porto-trophy-a | File:2021-05-29 - Man City v Chelsea - Chelsea celebrating and Victory ceremony.webm | 50 | 10
+porto-trophy-b | File:2021-05-29 - Man City v Chelsea - Chelsea celebrating and Victory ceremony.webm | 95 | 10
+porto-trophy-c | File:2021-05-29 - Man City v Chelsea - Chelsea celebrating and Victory ceremony.webm | 140 | 10
+porto-fans-a | File:2021-05-29 - Man City v Chelsea - Chelsea fans in Porto.webm | 5 | 10
+porto-fans-b | File:2021-05-29 - Man City v Chelsea - Chelsea fans in Porto.webm | 85 | 10
+porto-kickoff | File:2021-05-29 - Man City v Chelsea - Start of the final.webm | 100 | 10
+porto-pulisic | File:2021-05-29 - Man City v Chelsea - Pulisic attack.webm | 2 | 14
+zenit-attack | File:2021-12-08 - FC Zenit Saint Petersburg v Chelsea F.C. - 55min Chelsea attack.webm | 5 | 12
+zenit-goal | File:2021-12-08 - FC Zenit Saint Petersburg v Chelsea F.C. - Ozdoev goal.webm | 5 | 12
+spurs-chant-b | File:Chelsea fans chanting at Tottenham stadium.webm | 70 | 12
+kyiv-prematch | File:FC Dynamo Kyiv vs Chelsea F.C. 14-03-2019 (before match).webm | 1 | 13
